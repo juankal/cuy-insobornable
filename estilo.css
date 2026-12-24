@@ -83,7 +83,7 @@ body[data-fase=espera] #sobornos:not([hidden]) { margin-top: 16px; }
 #sonido svg { width: 26px; }
 #sonido[aria-pressed=true] .tacha, #sonido[aria-pressed=false] .ondas { display: none; }
 #sonido[aria-pressed=false] { color: #a394aa; }
-#aviso { position: fixed; left: 50%; bottom: calc(var(--abajo, 0px) + 22px); transform: translateX(-50%) rotate(-2deg); background: var(--verde); color: var(--negro); font: 400 25px/1.1 var(--afiche); padding: 13px 20px 14px; border-radius: 10px; text-align: center; max-width: 88vw; pointer-events: none; }
+#aviso { position: fixed; left: calc(50% + var(--lado, 0px) / 2); bottom: calc(var(--abajo, 0px) + 22px); transform: translateX(-50%) rotate(-2deg); background: var(--verde); color: var(--negro); font: 400 25px/1.1 var(--afiche); padding: 13px 20px 14px; border-radius: 10px; text-align: center; text-wrap: balance; width: max-content; max-width: calc(88vw - max(var(--lado, 0px), -1 * var(--lado, 0px))); pointer-events: none; }
 
 /* ---------- Acta, en papel ---------- */
 dialog { width: min(580px, calc(100vw - 20px)); max-height: calc(100dvh - 24px); border: 0; padding: 0; background: var(--papel); color: #21141f; border-radius: 4px; overflow: hidden; }
@@ -122,6 +122,7 @@ body[data-fase=numero] .relato, body[data-fase=juego] .relato { display: inline-
   #hoja::before { content: none; }
   .titulo { font-size: min(92px, 11.5vh); } #montando { left: 440px; top: 48vh; } .cuenta strong { font-size: 150px; } .cuenta strong.larga { font-size: 66px; }
   .relato { font-size: 34px; min-height: 2.6em; }
+  #aviso { font-size: 34px; }
   .elegido h2 { font-size: 84px; } .elegido h2.largo { font-size: 54px; } .elegido h2.chico { font-size: 46px; }
   .cuenta span, .elegido p { padding-left: 0; }
   textarea { min-height: clamp(5.6em, 34vh - 90px, 14em); }
