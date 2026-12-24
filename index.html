@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>El cuy insobornable</title>
+<meta name="description" content="Escribe los nombres y deja que el cuy elija. Un sorteo que ni quien lo organiza puede arreglar.">
+<meta name="theme-color" content="#120b16">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-fase="cargando">
+<canvas id="lienzo" aria-hidden="true"></canvas>
+
+<p id="montando">El cuy se está poniendo el chullo…</p>
+
+<div id="capa">
+  <header id="cartel">
+    <h1 class="titulo" data-en="cargando inicio">El cuy <span>insobornable</span></h1>
+    <p class="cuenta" data-en="espera"><span id="cuenta-antes">El número que decide sale en</span> <strong id="cuenta-numero">11</strong></p>
+    <p class="relato" data-en="numero juego" id="relato" aria-live="polite"></p>
+    <div class="elegido" data-en="final"><p id="elegido-pregunta"></p><h2 id="elegido-nombre" tabindex="-1"></h2></div>
+    <div class="elegido" data-en="llegada"><p>Ya se sorteó</p><h2 id="llegada-pregunta" class="chico"></h2></div>
+  </header>
+
+  <main id="hoja">
+    <p data-en="cargando" class="nota">Abriendo el sorteo…</p>
+
+    <form data-en="inicio" id="formulario" novalidate>
+      <div id="que">
+      <label for="pregunta">¿Qué decide el cuy?</label>
+      <input id="pregunta" type="text" maxlength="90" autocomplete="off" enterkeyhint="next" value="¿Quién lava los platos en Año Nuevo?">
+      <div class="ideas" id="ideas" role="group" aria-label="Ideas de preguntas">
+        <button type="button">¿Quién pone la casa?</button>
+        <button type="button">¿Quién hace el brindis?</button>
+        <button type="button">¿Quién va por el hielo?</button>
+        <button type="button">¿Quién paga?</button>
+      </div>
+      </div>
+      <div class="fila"><label for="nombres">¿Quiénes participan?</label><button type="button" class="enlace" id="borrar">Borrar todo</button></div>
+      <textarea id="nombres" rows="4" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="nombres-ayuda">Tía Rosa
+Beto
+Lucía
+Don Jorge
+Mili
+Papá</textarea>
+      <p id="nombres-ayuda" class="nota">Un nombre por línea.</p>
+      <div id="programa" hidden>
+        <label for="hora">¿Cuándo sale el cuy?</label>
+        <input id="hora" type="datetime-local">
+        <p class="nota">Comparte el enlace antes de esa hora: todos verán al cuy elegir a la vez, cada uno en su celular.</p>
+      </div>
+      <button class="principal" id="cerrar">Cerrar la lista y soltar al cuy</button>
+      <div class="fila pie"><button type="button" class="enlace" id="programar" aria-expanded="false" aria-controls="programa">Programar la hora</button><button type="button" class="enlace" data-abre="porque">¿Se puede hacer trampa?</button></div>
+    </form>
+
+    <section data-en="espera">
+      <div class="fila cerrada"><p id="espera-pregunta" class="pregunta"></p><p class="sello">Lista cerrada</p></div>
+      <p id="espera-nota" class="nota"></p>
+      <div class="botones" id="espera-botones"><button type="button" class="segundo" data-accion="compartir">Compartir el enlace</button><button type="button" class="segundo" data-accion="acta">Ver la lista cerrada</button></div>
+    </section>
+
+    <section data-en="espera numero juego" id="sobornos">
+      <div class="fila"><p id="sobornos-titulo" class="rotulo">Sobórnalo con alfalfa</p><button type="button" class="grito" id="gritar">¡Grítale!</button></div>
+      <div class="fichas" id="fichas" role="group" aria-labelledby="sobornos-titulo"></div>
+    </section>
+
+    <section data-en="llegada">
+      <p id="llegada-nota" class="nota"></p>
+      <button type="button" class="principal" id="ver">Ver a quién eligió el cuy</button>
+      <div class="fila pie"><button type="button" class="enlace" data-accion="acta">Ir directo al acta</button><button type="button" class="enlace" data-accion="nuevo">Hacer mi propio sorteo</button></div>
+    </section>
+
+    <section data-en="final">
+      <p id="final-nota" class="nota"></p>
+      <button type="button" class="principal" data-accion="acta">Ver el acta</button>
+      <div class="botones">
+        <button type="button" class="segundo" data-accion="compartir">Compartir</button>
+        <button type="button" class="segundo" data-accion="repetir">Repetir</button>
+        <button type="button" class="segundo" data-accion="otro" id="otro">Sacar otro nombre</button>
+        <button type="button" class="segundo" data-accion="nuevo">Nuevo sorteo</button>
+      </div>
+    </section>
+
+    <section data-en="problema">
+      <p id="problema-texto" role="alert"></p>
+      <button type="button" class="principal" id="reintentar">Reintentar</button>
+      <div class="fila pie"><button type="button" class="enlace" data-accion="nuevo">Volver al inicio</button></div>
+    </section>
+  </main>
+</div>
+
+<button type="button" id="sonido" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5Z" fill="currentColor"/><path class="ondas" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tacha" d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<p id="aviso" role="status" hidden></p>
+
+<dialog id="acta" aria-labelledby="acta-titulo">
+  <header class="cabeza"><h2 id="acta-titulo">Acta del cuy</h2><form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form></header>
+  <div id="acta-cuerpo" class="cuerpo"></div>
+</dialog>
+
+<dialog id="porque" aria-labelledby="porque-titulo">
+  <header class="cabeza"><h2 id="porque-titulo">¿Se puede hacer trampa?</h2><form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form></header>
+  <div class="cuerpo">
+  <p><strong>Nadie elige al ganador, ni siquiera quien organiza.</strong></p>
+  <ol class="pasos">
+    <li><strong>Primero se cierra la lista.</strong> Queda con una huella: si alguien cambia un nombre, la huella también cambia.</li>
+    <li><strong>Después aparece un número público.</strong> Lo generan juntas varias organizaciones, entre ellas la Universidad de Chile, y ninguna puede conocerlo sola antes de su hora.</li>
+    <li><strong>La lista y el número dan un solo nombre.</strong> La cuenta sale igual en cualquier computadora. El cuy solo le pone suspenso.</li>
+  </ol>
+  <p><strong>Si hay un premio de por medio,</strong> programa la hora y comparte el enlace antes. Así nadie puede repetir el sorteo a escondidas hasta que salga quien quiere.</p>
+  <p>Los nombres viajan solo dentro del enlace. No se guardan en ningún servidor.</p>
+  <p><a href="https://www.drand.love/loe" target="_blank" rel="noopener">Quiénes generan el número</a></p>
+  </div>
+</dialog>
+
+<script defer src="app.js"></script>
+</body>
+</html>

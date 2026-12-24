@@ -1,0 +1,8 @@
+Letras usadas en esta página. Ambas se distribuyen con la licencia SIL Open Font License 1.1:
+https://openfontlicense.org
+
+Archivo
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+Ranchers
+Copyright (c) 2012, Pablo Impallari, Brenda Gallo, with Reserved Font Name Ranchers.
